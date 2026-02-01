@@ -1,0 +1,23 @@
+# Секреты — не коммитить
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Данные бота (локальные)
+bot.db
+daily_usage.json
+subs.json
+welcome_media.json
+user_data.json
+
+# Прочее
+.DS_Store
+*.log
