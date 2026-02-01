@@ -35,7 +35,8 @@ from db import (
 LOG = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
-# ============== НАСТРОЙКИ (из .env, не коммитить секреты в Git) ==============
+# ============== НАСТРОЙКИ (только из .env — без хардкода токенов) ==============
+# Значения задаются в файле .env (скопируй из .env.example)
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
 OPENAI_KEY = os.getenv("OPENAI_KEY", "").strip()
 ADMIN_ID = int(os.getenv("ADMIN_ID") or "0")

@@ -9,6 +9,19 @@ from telebot import types
 from openai import OpenAI
 from apscheduler.schedulers.background import BackgroundScheduler
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+# ============== НАСТРОЙКИ (из .env — без хардкода токенов) ==============
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
+OPENAI_KEY = os.getenv("OPENAI_KEY", "").strip()
+ADMIN_ID = int(os.getenv("ADMIN_ID") or "0")
+
+if not TELEGRAM_TOKEN or not OPENAI_KEY:
+    raise SystemExit("Создай .env из .env.example и заполни TELEGRAM_TOKEN, OPENAI_KEY, ADMIN_ID")
 
 client = OpenAI(api_key=OPENAI_KEY)
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
