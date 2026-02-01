@@ -10,9 +10,9 @@ from openai import OpenAI
 from apscheduler.schedulers.background import BackgroundScheduler
 
 # ============== НАСТРОЙКИ ==============
-TELEGRAM_TOKEN = "8338305412:AAH3a1P1rOaBW-kDA4VYiXtfvhcKW2tnz3Q"
-OPENAI_KEY = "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"            # твой ключ OpenAI
-ADMIN_ID = 1331932617             # твой Telegram user_id
+
+
+
 
 client = OpenAI(api_key=OPENAI_KEY)
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
